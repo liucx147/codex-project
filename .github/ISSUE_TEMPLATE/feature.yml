@@ -1,0 +1,31 @@
+﻿name: Feature / RFC
+description: Propose a new feature, RFC, or breaking change.
+title: "[feature] <short description>"
+labels: ["feature"]
+body:
+  - type: textarea
+    id: user-need
+    attributes:
+      label: What user need does this address?
+      description: Start with "A user can ..." if possible.
+      placeholder: |
+        A user (Persona X in docs/PERSONAS.md) can ...
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Sketch the new behavior, schema, or workflow.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Does this belong in v1.0, v1.x, or v2? Why?
+  - type: textarea
+    id: breaking
+    attributes:
+      label: Backward compatibility
+      description: Will this require a migration or break existing workflow.json files?

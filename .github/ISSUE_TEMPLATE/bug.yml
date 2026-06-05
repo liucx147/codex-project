@@ -1,0 +1,35 @@
+﻿name: Bug report
+description: Report a defect in skill-forge (compile failure, verify-load false positive, etc.)
+title: "[bug] <short description>"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: A short description of the bug.
+      placeholder: |
+        `npm run verify` failed with: ...
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. git clone ...
+        2. npm install
+        3. node examples/hello-pipeline/compile.mjs
+        4. ...
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Node 22.16, Windows 11 / Ubuntu 24.04, commit abc1234"
+  - type: textarea
+    id: expect
+    attributes:
+      label: Expected behavior
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / output
+      placeholder: "Paste the full output of `npm run verify` or `npm test` here."

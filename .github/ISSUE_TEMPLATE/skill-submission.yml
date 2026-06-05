@@ -1,0 +1,48 @@
+﻿name: New skill submission
+description: Propose adding a new skill to the skill-forge plugin.
+title: "[skill] <skill-name>"
+labels: ["skill-submission"]
+body:
+  - type: input
+    id: skill-name
+    attributes:
+      label: Skill name
+      description: kebab-case identifier
+      placeholder: "code-review"
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: One or two sentences.
+  - type: textarea
+    id: allowed-tools
+    attributes:
+      label: allowed-tools
+      description: Which tools does the skill need?
+      placeholder: "[node, file-read]"
+  - type: textarea
+    id: run-summary
+    attributes:
+      label: How does it run?
+      description: Where is the entry script? Any external dependencies?
+  - type: textarea
+    id: draft-skill
+    attributes:
+      label: Draft SKILL.md (optional)
+      description: Paste a working draft here. It will be moved to skills/<name>/SKILL.md after review.
+      placeholder: |
+        ---
+        name: code-review
+        description: Review a code diff and emit suggestions.
+        allowed-tools: [node]
+        ---
+
+        # code-review
+        ...
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Self-checks
+      options:
+        - label: I have run `npm run verify` locally and it passes.
+        - label: I have read docs/CONTRIBUTING.md.

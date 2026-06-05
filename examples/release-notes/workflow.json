@@ -1,0 +1,50 @@
+{
+  "name": "release-notes",
+  "description": "Fetch recent commits, group by feature area, draft release notes, and emit a Markdown changelog.",
+  "version": "0.1.0",
+  "inputs": { "repo": "vercel/next.js", "since": "2024-01-01" },
+  "outputs": { "changelog": "markdown string" },
+  "nodes": [
+    {
+      "id": "fetch-commits",
+      "type": "http-fetch",
+      "config": {
+        "description": "Fetch commits since a given date.",
+        "url": "https://api.github.com/repos/{{inputs.repo}}/commits?since={{inputs.since}}&per_page=50",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "group-by-area",
+      "type": "llm-prompt",
+      "config": {
+        "description": "Cluster commits into product areas.",
+        "prompt": "Cluster these commits into product areas (UI, API, perf, docs, infra):\n\n{{nodes.fetch-commits.output}}",
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "id": "draft-notes",
+      "type": "llm-prompt",
+      "config": {
+        "description": "Draft a Markdown changelog from the clusters.",
+        "prompt": "Turn these clusters into a Markdown changelog with Highlights and Breaking Changes:\n\n{{nodes.group-by-area.output}}",
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "id": "format-changelog",
+      "type": "skill-call",
+      "config": {
+        "description": "Wrap the drafted notes in a versioned changelog template.",
+        "skill": "format-changelog",
+        "inputs": { "draft": "{{nodes.draft-notes.output}}" }
+      }
+    }
+  ],
+  "edges": [
+    { "from": "fetch-commits", "to": "group-by-area" },
+    { "from": "group-by-area", "to": "draft-notes" },
+    { "from": "draft-notes", "to": "format-changelog" }
+  ]
+}

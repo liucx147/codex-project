@@ -1,0 +1,53 @@
+{
+  "name": "hello-pipeline",
+  "description": "4-node demo pipeline: fetch a public page, summarize it, extract action items, and format a Markdown report. Covers all 3 node types in v1.",
+  "version": "0.1.0",
+  "inputs": { "url": "https://example.com" },
+  "outputs": { "report": "markdown string" },
+  "nodes": [
+    {
+      "id": "fetch-page",
+      "type": "http-fetch",
+      "config": {
+        "description": "Fetch a web page and return its text body.",
+        "url": "{{inputs.url}}",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "summarize",
+      "type": "llm-prompt",
+      "config": {
+        "description": "Summarize the fetched page in 3 bullet points.",
+        "prompt": "Summarize the following page in 3 bullet points:\n\n{{nodes.fetch-page.output}}",
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "id": "extract-actions",
+      "type": "llm-prompt",
+      "config": {
+        "description": "Extract action items from the summary.",
+        "prompt": "List the action items implied by this summary:\n\n{{nodes.summarize.output}}",
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "id": "format-report",
+      "type": "skill-call",
+      "config": {
+        "description": "Combine summary and action items into a final Markdown report.",
+        "skill": "format-report",
+        "inputs": {
+          "summary": "{{nodes.summarize.output}}",
+          "actions": "{{nodes.extract-actions.output}}"
+        }
+      }
+    }
+  ],
+  "edges": [
+    { "from": "fetch-page", "to": "summarize" },
+    { "from": "summarize", "to": "extract-actions" },
+    { "from": "extract-actions", "to": "format-report" }
+  ]
+}

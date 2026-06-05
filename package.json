@@ -1,0 +1,19 @@
+{
+  "name": "skill-forge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A low-code tool to author and compile AI workflows into Codex Skills.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "verify": "node scripts/verify-load.mjs",
+    "test": "node --test tests/workflow.test.mjs",
+    "compile:example": "node examples/hello-pipeline/compile.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  }
+}

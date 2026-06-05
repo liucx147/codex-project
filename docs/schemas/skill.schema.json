@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skill-forge.dev/schemas/skill.schema.json",
+  "title": "Codex Skill Frontmatter",
+  "description": "YAML frontmatter shape for a SKILL.md file in a skill-forge plugin.",
+  "type": "object",
+  "required": ["name", "description"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "description": "kebab-case identifier for the skill"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "one-line human description of what the skill does"
+    },
+    "allowed-tools": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "list of tools the skill is allowed to invoke"
+    }
+  },
+  "additionalProperties": true
+}

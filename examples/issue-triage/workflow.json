@@ -1,0 +1,53 @@
+{
+  "name": "issue-triage",
+  "description": "Fetch a GitHub repo's open issues, summarize the top themes, categorize by severity, and emit a Markdown triage report.",
+  "version": "0.1.0",
+  "inputs": { "repo": "vercel/next.js" },
+  "outputs": { "report": "markdown string" },
+  "nodes": [
+    {
+      "id": "fetch-issues",
+      "type": "http-fetch",
+      "config": {
+        "description": "Fetch open issues from the GitHub API.",
+        "url": "https://api.github.com/repos/{{inputs.repo}}/issues?state=open&per_page=20",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "summarize-themes",
+      "type": "llm-prompt",
+      "config": {
+        "description": "Cluster issues into 3-5 themes.",
+        "prompt": "Group the following issues into 3-5 themes:\n\n{{nodes.fetch-issues.output}}",
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "id": "categorize-severity",
+      "type": "llm-prompt",
+      "config": {
+        "description": "Label each theme as P0/P1/P2.",
+        "prompt": "For each theme below, label it P0/P1/P2 and justify in one sentence:\n\n{{nodes.summarize-themes.output}}",
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "id": "format-triage",
+      "type": "skill-call",
+      "config": {
+        "description": "Render a Markdown triage report.",
+        "skill": "format-triage",
+        "inputs": {
+          "themes": "{{nodes.summarize-themes.output}}",
+          "severity": "{{nodes.categorize-severity.output}}"
+        }
+      }
+    }
+  ],
+  "edges": [
+    { "from": "fetch-issues", "to": "summarize-themes" },
+    { "from": "summarize-themes", "to": "categorize-severity" },
+    { "from": "categorize-severity", "to": "format-triage" }
+  ]
+}

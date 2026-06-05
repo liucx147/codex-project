@@ -1,0 +1,42 @@
+﻿name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify plugin + compiled examples
+        id: verify
+        run: npm run verify
+        # Failures from verify-load.mjs already point to specific files (e.g. examples/<x>/build/skills/<id>/SKILL.md).
+
+      - name: Run end-to-end tests
+        id: test
+        run: npm test
+
+      - name: Upload digest on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs
+          path: |
+            npm-debug.log
+            **/build/orchestrator/run.mjs
+          if-no-files-found: ignore

@@ -1,0 +1,82 @@
+﻿name: weekly-digest
+
+on:
+  schedule:
+    # Every Monday at 09:00 UTC.
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      mock:
+        description: "Run with MOCK_FEEDBACK=1 (no GitHub token required)"
+        type: boolean
+        default: false
+      since:
+        description: "Override SINCE date (ISO 8601)"
+        type: string
+        required: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate weekly digest
+        id: digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          MOCK_FEEDBACK: ${{ inputs.mock == true && "1" || "" }}
+          SINCE: ${{ inputs.since }}
+        run: node skills/feedback-digest/run.mjs
+
+      - name: Commit digest file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/digests/
+          if git diff --cached --quiet; then
+            echo "no digest changes"
+          else
+            git commit -m "digest: weekly feedback digest"
+            git push
+          fi
+
+      - name: Check for an open digest issue this week
+        id: check-existing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEEK: ${{ steps.digest.outputs.week }}
+        run: |
+          # Dedup: only create a new issue when no open issue with the digest title exists.
+          COUNT=$(gh issue list --state open --search "Weekly digest: ${WEEK} in:title" --json number --jq "length")
+          echo "existing_open=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Open digest issue
+        if: steps.check-existing.outputs.existing_open == '0' && hashFiles('docs/digests/*.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEEK: ${{ steps.digest.outputs.week }}
+        run: |
+          FILE="docs/digests/${WEEK}.md"
+          if [ -f "$FILE" ]; then
+            gh issue create \
+              --title "Weekly digest: ${WEEK}" \
+              --label "weekly-digest,ai-drafted" \
+              --body-file "$FILE" \
+              --assignee "" || echo "issue create failed; will not retry"
+          fi
