@@ -1,4 +1,4 @@
-﻿# skill-forge
+# skill-forge
 
 > A low-code tool that lets non-engineers compose and ship reusable AI workflows in Codex.
 
@@ -6,7 +6,7 @@
 [![Codex Plugin](https://img.shields.io/badge/codex-plugin-blueviolet)](#)
 [![Status: v0.1.0](https://img.shields.io/badge/status-beta-orange)](#)
 [![Node >=22](https://img.shields.io/badge/node-%E2%89%A522-green)](#)
-[涓枃](README.md) 路 [Quick Start](#quick-start) 路 [Showcase](docs/SHOWCASE.md) 路 [Contributing](docs/CONTRIBUTING.md) 路 [Roadmap](docs/ROADMAP.md)
+[中文](README.md) · [Quick Start](#quick-start) · [Showcase](docs/SHOWCASE.md) · [Contributing](docs/CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
 
 ## What it does
 
@@ -37,11 +37,11 @@
 
 ## Features
 
-- **Workflows as JSON** 鈥?replace hand-written `SKILL.md` with a single `workflow.json` that non-engineers can maintain.
-- **Three-step compile** 鈥?one command expands a workflow into a Codex-loadable bundle plus orchestrator.
-- **Strong validation chain** 鈥?local `npm run verify` plus CI `npm test`; failures point to a specific file.
-- **Zero SaaS lock-in** 鈥?pure local tool, repository-driven, every artifact in `build/` is auditable.
-- **Bilingual docs, contributor-friendly** 鈥?every step from PR to first showcase has a clear entry point.
+- **Workflows as JSON** — replace hand-written `SKILL.md` with a single `workflow.json` that non-engineers can maintain.
+- **Three-step compile** — one command expands a workflow into a Codex-loadable bundle plus orchestrator.
+- **Strong validation chain** — local `npm run verify` plus CI `npm test`; failures point to a specific file.
+- **Zero SaaS lock-in** — pure local tool, repository-driven, every artifact in `build/` is auditable.
+- **Bilingual docs, contributor-friendly** — every step from PR to first showcase has a clear entry point.
 
 ## Quick start
 
@@ -82,13 +82,13 @@ node examples/hello-pipeline/build/orchestrator/run.mjs
 npm test
 ```
 
-Expected: 4 tests pass 鈥?schema validation, compile output, verify-load, and orchestrator end-to-end.
+Expected: 4 tests pass — schema validation, compile output, verify-load, and orchestrator end-to-end.
 
 ## Showcase
 
-- **hello-pipeline** 鈥?fetch a page 鈫?summarize 鈫?extract action items 鈫?render a report ([`examples/hello-pipeline/`](examples/hello-pipeline/))
-- **issue-triage** 鈥?fetch GitHub issues 鈫?cluster themes 鈫?label P0/P1/P2 鈫?render a triage report
-- **release-notes** 鈥?fetch commits 鈫?group by area 鈫?draft changelog 鈫?output Markdown
+- **hello-pipeline** — fetch a page → summarize → extract action items → render a report ([`examples/hello-pipeline/`](examples/hello-pipeline/))
+- **issue-triage** — fetch GitHub issues → cluster themes → label P0/P1/P2 → render a triage report
+- **release-notes** — fetch commits → group by area → draft changelog → output Markdown
 
 See [docs/SHOWCASE.md](docs/SHOWCASE.md) for the full list.
 
@@ -117,7 +117,8 @@ Any form of contribution is welcome:
 
 ## License
 
-MIT 鈥?see `LICENSE` (added before v1).
+MIT — see `LICENSE` (added before v1).
 
----\n
+---
+
 **If this project helps you, a Star ⭐ is the most direct way to help others find it.**

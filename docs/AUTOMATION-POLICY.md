@@ -1,4 +1,4 @@
-﻿# 自动化策略（Automation Policy）
+# 自动化策略（Automation Policy）
 
 本文档声明 skill-forge 项目中 AI（包括 Codex 本身）**可以**做什么、**不可以**做什么。
 适用于所有自动任务：周度 digest、PR review、CI 中的代码生成等。

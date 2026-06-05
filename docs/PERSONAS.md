@@ -1,4 +1,4 @@
-﻿# 用户画像
+# 用户画像
 
 skill-forge 的 v1 围绕三类用户设计。其中 Persona 1 为主用户，Persona 2–3 为次要用户。
 

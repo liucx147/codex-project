@@ -1,99 +1,124 @@
-﻿# skill-forge
+# skill-forge
 
-> 涓€涓闈炲伐绋嬪笀涔熻兘鍦?Codex 涓嫾瑁呭苟鍙戝竷鍙鐢?AI 宸ヤ綔娴佺殑浣庝唬鐮佸伐鍏枫€?
+> 一个让非工程师也能在 Codex 中拼装并发布可复用 AI 工作流的低代码工具。
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#)
 [![Codex Plugin](https://img.shields.io/badge/codex-plugin-blueviolet)](#)
 [![Status: v0.1.0](https://img.shields.io/badge/status-beta-orange)](#)
 [![Node >=22](https://img.shields.io/badge/node-%E2%89%A522-green)](#)
-[English](README.en.md) 路 [蹇€熷紑濮媇(#蹇€熷紑濮? 路 [Showcase](docs/SHOWCASE.md) 路 [璐＄尞](docs/CONTRIBUTING.md) 路 [璺嚎鍥綸(docs/ROADMAP.md)
+[English](README.en.md) · [快速开始](#快速开始) · [Showcase](docs/SHOWCASE.md) · [贡献](docs/CONTRIBUTING.md) · [路线图](docs/ROADMAP.md)
 
-## 瀹冨湪鍋氫粈涔?
-`skill-forge`锛堜腑鏂囧悕"鎶€鑳界啍鐐?锛夋妸"鎴戣鍋氫竴浠朵簨"缈昏瘧鎴?Codex 鑳界洿鎺ユ墽琛岀殑鎶€鑳藉寘锛?
+## 它在做什么
+
+`skill-forge`（中文名"技能熔炉"）把"我要做一件事"翻译成 Codex 能直接执行的技能包：
+
 ```
    inputs  ---> [ fetch ] ---> [ summarize ] ---> [ categorize ] ---> [ report.md ] ---> output
                 http-fetch     llm-prompt        llm-prompt          skill-call
 ```
 
-- **鍐欎竴浠?`workflow.json`**锛屾弿杩拌妭鐐癸紙`skill-call` / `llm-prompt` / `http-fetch`锛夊拰瀹冧滑涔嬮棿鐨勮繛绾裤€?- **杩愯 `compile.mjs`**锛屾妸瀹冨睍寮€鎴?`build/skills/<id>/SKILL.md` 闆嗗悎 + 涓€涓?orchestrator銆?- **鍦?Codex 閲屽姞杞?orchestrator**锛屾垨鐩存帴 `node build/orchestrator/run.mjs` 璺戙€?
-## 浠撳簱缁撴瀯
+- **写一份 `workflow.json`**，描述节点（`skill-call` / `llm-prompt` / `http-fetch`）和它们之间的连线。
+- **运行 `compile.mjs`**，把它展开成 `build/skills/<id>/SKILL.md` 集合 + 一个 orchestrator。
+- **在 Codex 里加载 orchestrator**，或直接 `node build/orchestrator/run.mjs` 跑。
+
+## 仓库结构
 
 ```
 .
-|-- README.md / README.en.md   鏈枃浠?/ English
-|-- docs/                      璁捐鏂囨。銆佺敤鎴风敾鍍忋€丼howcase銆佽础鐚寚鍗椼€佽矾绾垮浘
-|-- .codex-plugin/             Codex 鎻掍欢娓呭崟
-|-- skills/                    鎶€鑳藉畾涔夛紙hello-world 璧凤級
-|-- examples/                  3 涓湡瀹炲彲杩愯宸ヤ綔娴佺ず渚?|-- scripts/                   鏈湴鏍￠獙涓庡伐鍏疯剼鏈?|-- tests/                     Node Test Runner 鐢ㄤ緥
-`-- .github/                   Issue 妯℃澘涓?CI
+|-- README.md / README.en.md   本文件 / English
+|-- docs/                      设计文档、用户画像、Showcase、贡献指南、路线图
+|-- .codex-plugin/             Codex 插件清单
+|-- skills/                    技能定义（hello-world 起）
+|-- examples/                  3 个真实可运行工作流示例
+|-- scripts/                   本地校验与工具脚本
+|-- tests/                     Node Test Runner 用例
+`-- .github/                   Issue 模板与 CI
 ```
 
 ## Features
 
-- **JSON 鎻忚堪宸ヤ綔娴?*锛氱敤 `workflow.json` 鍙栦唬鎵嬪啓 `SKILL.md`锛岄潪宸ョ▼甯堜篃鑳界淮鎶ゃ€?- **涓夋缂栬瘧**锛氬崟鏉″懡浠ゆ妸宸ヤ綔娴佸睍寮€涓哄彲琚?Codex 鍔犺浇鐨勬妧鑳藉寘 + orchestrator銆?- **寮烘牎楠岄摼**锛氭湰鍦?`npm run verify` + CI 鑷姩璺?`npm test`锛岄敊璇寚鍚戝叿浣撴枃浠躲€?- **闆?SaaS 閿佸畾**锛氱函鏈湴宸ュ叿 + 浠撳簱鍗忎綔锛屾墍鏈変骇鐗╅兘鍦?`build/` 涓嬪彲瀹¤銆?- **鍙岃鏂囨。 + 璐＄尞鑰呭弸濂?*锛氫粠 PR 鍒伴鍙?Showcase锛屾瘡涓€姝ラ兘鏈夋槑纭叆鍙ｃ€?
-## 蹇€熷紑濮?
-### 1. 鍏嬮殕涓庡畨瑁?
+- **JSON 描述工作流**：用 `workflow.json` 取代手写 `SKILL.md`，非工程师也能维护。
+- **三步编译**：单条命令把工作流展开为可被 Codex 加载的技能包 + orchestrator。
+- **强校验链**：本地 `npm run verify` + CI 自动跑 `npm test`，错误指向具体文件。
+- **零 SaaS 锁定**：纯本地工具 + 仓库协作，所有产物都在 `build/` 下可审计。
+- **双语文档 + 贡献者友好**：从 PR 到首发 Showcase，每一步都有明确入口。
+
+## 快速开始
+
+### 1. 克隆与安装
+
 ```sh
 git clone <your-fork-url> skill-forge
 cd skill-forge
 npm install
 ```
 
-### 2. 楠岃瘉鎻掍欢楠ㄦ灦
+### 2. 验证插件骨架
 
 ```sh
 npm run verify
 ```
 
-鏈熸湜锛氬垪鍑?`hello-world` 鎶€鑳斤紝浠ュ強 3 涓ず渚嬬殑 orchestrator / 鑺傜偣锛涜緭鍑?`All checks passed.`銆?
-### 3. 璺戦€?hello-world
+期望：列出 `hello-world` 技能，以及 3 个示例的 orchestrator / 节点；输出 `All checks passed.`。
+
+### 3. 跑通 hello-world
 
 ```sh
 node skills/hello-world/run.mjs
 # -> hello, skill
 ```
 
-### 4. 缂栬瘧骞惰窇閫氫竴涓ず渚嬪伐浣滄祦
+### 4. 编译并跑通一个示例工作流
 
 ```sh
 node examples/hello-pipeline/compile.mjs
 node examples/hello-pipeline/build/orchestrator/run.mjs
-# (鍦?mock 妯″紡涓嬮渶瑕?MOCK_HTTP_BODY / MOCK_LLM_BODY)
+# (在 mock 模式下需要 MOCK_HTTP_BODY / MOCK_LLM_BODY)
 ```
 
-### 5. 璺戞祴璇?
+### 5. 跑测试
+
 ```sh
 npm test
 ```
 
-鏈熸湜锛? 涓祴璇曞叏閮ㄩ€氳繃锛岃鐩?schema 鏍￠獙銆佺紪璇戜骇鐗┿€乿erify-load銆乷rchestrator 绔埌绔€?
+期望：4 个测试全部通过，覆盖 schema 校验、编译产物、verify-load、orchestrator 端到端。
+
 ## Showcase
 
-- **hello-pipeline** 鈥?鎶撳彇涓€涓綉椤?鈫?鎽樿 鈫?鎻愬彇琛屽姩椤?鈫?鐢熸垚鎶ュ憡锛圼`examples/hello-pipeline/`](examples/hello-pipeline/)锛?- **issue-triage** 鈥?鎶撳彇 GitHub issues 鈫?鑱氱被涓婚 鈫?鏍?P0/P1/P2 鈫?娓叉煋 triage 鎶ュ憡
-- **release-notes** 鈥?鎶撳彇 commits 鈫?鎸夐鍩熷垎缁?鈫?璧疯崏 changelog 鈫?杈撳嚭 Markdown
+- **hello-pipeline** — 抓取一个网页 → 摘要 → 提取行动项 → 生成报告（[`examples/hello-pipeline/`](examples/hello-pipeline/)）
+- **issue-triage** — 抓取 GitHub issues → 聚类主题 → 标 P0/P1/P2 → 渲染 triage 报告
+- **release-notes** — 抓取 commits → 按领域分组 → 起草 changelog → 输出 Markdown
 
-瀹屾暣璇存槑瑙?[docs/SHOWCASE.md](docs/SHOWCASE.md)銆?
-## 鏂囨。绱㈠紩
+完整说明见 [docs/SHOWCASE.md](docs/SHOWCASE.md)。
 
-| 鏂囨。 | 鐢ㄩ€?|
+## 文档索引
+
+| 文档 | 用途 |
 |------|------|
-| [docs/POSITIONING.md](docs/POSITIONING.md) | 椤圭洰瀹氫綅銆佷负璋併€佸樊寮?|
-| [docs/PERSONAS.md](docs/PERSONAS.md) | 鐢ㄦ埛鐢诲儚涓庡搴?MVP 椤?|
-| [docs/COMPETITIVE-SCAN.md](docs/COMPETITIVE-SCAN.md) | 绔炲搧妯瘎 |
-| [docs/MVP-SCOPE.md](docs/MVP-SCOPE.md) | v1 In/Out 鑼冨洿 |
-| [docs/SCHEMA.md](docs/SCHEMA.md) | skill / workflow schema 閫熸煡 + 缂栬瘧鍥?|
-| [docs/SHOWCASE.md](docs/SHOWCASE.md) | 绀轰緥涓庡彲婕旂ず鍦烘櫙 |
-| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | 璐＄尞鎸囧崡锛?0 鍒嗛挓涓婃墜锛?|
-| [docs/ROADMAP.md](docs/ROADMAP.md) | v0.x / v1.0 / v1.x 璺嚎鍥?|
-| [docs/REPO-SETTINGS.md](docs/REPO-SETTINGS.md) | GitHub 浠撳簱鎺ㄨ崘璁剧疆 |
-| [docs/RFC-TEMPLATE.md](docs/RFC-TEMPLATE.md) | 閲嶅ぇ鍙樻洿鎻愭妯℃澘 |
+| [docs/POSITIONING.md](docs/POSITIONING.md) | 项目定位、为谁、差异 |
+| [docs/PERSONAS.md](docs/PERSONAS.md) | 用户画像与对应 MVP 项 |
+| [docs/COMPETITIVE-SCAN.md](docs/COMPETITIVE-SCAN.md) | 竞品横评 |
+| [docs/MVP-SCOPE.md](docs/MVP-SCOPE.md) | v1 In/Out 范围 |
+| [docs/SCHEMA.md](docs/SCHEMA.md) | skill / workflow schema 速查 + 编译图 |
+| [docs/SHOWCASE.md](docs/SHOWCASE.md) | 示例与可演示场景 |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | 贡献指南（10 分钟上手） |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | v0.x / v1.0 / v1.x 路线图 |
+| [docs/REPO-SETTINGS.md](docs/REPO-SETTINGS.md) | GitHub 仓库推荐设置 |
+| [docs/RFC-TEMPLATE.md](docs/RFC-TEMPLATE.md) | 重大变更提案模板 |
 
-## 璐＄尞
+## 贡献
 
-娆㈣繋浠ヤ换浣曞舰寮忓弬涓庯細
+欢迎以任何形式参与：
 
-- 鎻?Issue锛坆ug / feature / 鎻愪氦鏂版妧鑳斤級銆?- 鎻?PR锛堝厛鐪?[CONTRIBUTING.md](docs/CONTRIBUTING.md) 鐨?10 鍒嗛挓涓婃墜璺緞锛夈€?- 鍦?[Showcase](docs/SHOWCASE.md) 杩藉姞涓€涓湡瀹炲満鏅€?
-## 璁稿彲璇?
-MIT 鈥斺€?璇﹁ `LICENSE`锛坴1 闃舵琛ラ綈锛夈€
+- 提 Issue（bug / feature / 提交新技能）。
+- 提 PR（先看 [CONTRIBUTING.md](docs/CONTRIBUTING.md) 的 10 分钟上手路径）。
+- 在 [Showcase](docs/SHOWCASE.md) 追加一个真实场景。
 
----\n
+## 许可证
+
+MIT —— 详见 `LICENSE`（v1 阶段补齐）。
+
+---
+
 **如果这个项目对你有帮助，欢迎 Star ⭐ —— 这是它被更多人发现的最直接方式。**

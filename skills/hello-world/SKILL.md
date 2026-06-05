@@ -1,4 +1,4 @@
-﻿---
+---
 name: hello-world
 description: Print a greeting line. Used as the smoke-test skill that proves the skill-forge plugin loads and runs.
 allowed-tools: [node]

@@ -1,4 +1,4 @@
-﻿# 技能与工作流 Schema
+# 技能与工作流 Schema
 
 本文件说明 skill-forge 的核心形式语言：**一份 `workflow.json` 怎么变成一组可被 Codex 加载的 `SKILL.md`**。
 

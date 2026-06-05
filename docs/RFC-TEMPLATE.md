@@ -1,4 +1,4 @@
-﻿# RFC: <Title>
+# RFC: <Title>
 
 > Status: Draft · AI-drafted: <yes/no> · Author: <name> · Date: YYYY-MM-DD
 

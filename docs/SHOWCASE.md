@@ -1,4 +1,4 @@
-﻿# Showcase
+# Showcase
 
 skill-forge 已经在仓库内提供 3 个真实可运行的工作流示例，覆盖三类节点（`skill-call` / `llm-prompt` / `http-fetch`）的典型组合。
 
